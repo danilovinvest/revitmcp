@@ -1,0 +1,40 @@
+name: OMPT package
+
+on:
+  workflow_dispatch:
+    inputs:
+      revit_versions:
+        description: 'Revit years, comma-separated'
+        required: true
+        default: '2020,2021,2022,2023,2024,2025,2026'
+  push:
+    tags:
+      - 'ompt-v*'
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Build package
+        shell: pwsh
+        env:
+          REVIT_VERSIONS: ${{ inputs.revit_versions || '2020,2021,2022,2023,2024,2025,2026' }}
+        run: ./ompt/build-package.ps1 -RevitVersions ($env:REVIT_VERSIONS -split ',' | ForEach-Object { $_.Trim() })
+
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: ompt-revit-mcp
+          path: dist/*.zip
+          if-no-files-found: error
