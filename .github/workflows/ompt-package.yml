@@ -12,7 +12,7 @@ on:
       - 'ompt-v*'
 
 permissions:
-  contents: read
+  contents: write   # create the GitHub Release on ompt-v* tags
 
 jobs:
   package:
@@ -38,3 +38,11 @@ jobs:
           name: ompt-revit-mcp
           path: dist/*.zip
           if-no-files-found: error
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/ompt-v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create $env:TAG (Get-ChildItem dist/*.zip).FullName --title $env:TAG --notes "Extraire le zip, puis double-cliquer sur install.cmd (voir LISEZMOI.txt)."

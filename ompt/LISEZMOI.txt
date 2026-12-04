@@ -11,10 +11,10 @@ INSTALLER
   3. Double-cliquer sur install.cmd.
   4. Quitter Claude Desktop (icône près de l'horloge > Quitter) puis le relancer.
   5. Lancer Revit. Au message "complément non signé", choisir "Toujours charger".
-  6. Ouvrir un projet, onglet Compléments > "Revit MCP Plugin" > "Revit MCP Switch".
-  7. Dans Claude : "dis bonjour dans Revit" pour tester.
+  6. Dans Claude : "dis bonjour dans Revit" pour tester.
 
-Le bouton "Revit MCP Switch" est à recliquer à chaque ouverture de Revit.
+Le service démarre tout seul avec Revit. Le bouton "Revit MCP Switch"
+(onglet Compléments) sert seulement à le couper puis le relancer.
 
 METTRE À JOUR
   Fermer Revit et quitter Claude Desktop, puis relancer install.cmd depuis la
@@ -33,7 +33,7 @@ EN CAS DE PROBLÈME
   - "Revit is running" : fermer toutes les fenêtres Revit.
   - "Claude is using the Revit MCP server" : quitter Claude Desktop (icône près
     de l'horloge > Quitter) et Claude Code.
-  - Claude ne voit pas Revit : vérifier que "Revit MCP Switch" est activé et
-    que Claude Desktop a bien été relancé.
+  - Claude ne voit pas Revit : vérifier que Revit est ouvert et que Claude
+    Desktop a bien été relancé.
   - Le port 8080 doit être libre sur le poste.
   - Journaux du plugin : %APPDATA%\Autodesk\Revit\Addins\<année>\revit_mcp_plugin\Logs

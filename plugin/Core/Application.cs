@@ -2,6 +2,8 @@
 using Autodesk.Revit.UI;
 using System.Reflection;
 using System.Windows.Media.Imaging;
+using Autodesk.Revit.DB.Events;
+using revit_mcp_plugin.Utils;
 
 
 
@@ -27,11 +29,32 @@ namespace revit_mcp_plugin.Core
             mcp_settings_pushButtonData.LargeImage = new BitmapImage(new Uri("/RevitMCPPlugin;component/Core/Ressources/settings-32.png", UriKind.RelativeOrAbsolute));
             mcpPanel.AddItem(mcp_settings_pushButtonData);
 
+            // OMPT: start the MCP service with Revit instead of waiting for a click
+            // on "Revit MCP Switch". The button still toggles it off and on.
+            application.ControlledApplication.ApplicationInitialized += OnApplicationInitialized;
+
             return Result.Succeeded;
+        }
+
+        private void OnApplicationInitialized(object sender, ApplicationInitializedEventArgs e)
+        {
+            try
+            {
+                var revitApp = sender as Autodesk.Revit.ApplicationServices.Application;
+                if (revitApp == null || SocketService.Instance.IsRunning) return;
+
+                SocketService.Instance.Initialize(new UIApplication(revitApp));
+                SocketService.Instance.Start();
+            }
+            catch (Exception ex)
+            {
+                new Logger().Error("MCP auto-start failed: {0}", ex.Message);
+            }
         }
 
         public Result OnShutdown(UIControlledApplication application)
         {
+            application.ControlledApplication.ApplicationInitialized -= OnApplicationInitialized;
             try
             {
                 if (SocketService.Instance.IsRunning)

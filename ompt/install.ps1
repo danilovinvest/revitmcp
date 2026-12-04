@@ -250,5 +250,4 @@ Write-Host ''
 Write-Host 'Installation complete.' -ForegroundColor Green
 Write-Host '  1. Restart Claude Desktop (quit it from the tray icon).'
 Write-Host '  2. Start Revit; on the "unsigned add-in" prompt choose "Always Load".'
-Write-Host '  3. Open a project, Add-Ins tab > "Revit MCP Plugin" > click "Revit MCP Switch".'
-Write-Host '  4. Ask Claude: "say hello in Revit".'
+Write-Host '  3. Ask Claude: "say hello in Revit". The MCP service starts with Revit.'

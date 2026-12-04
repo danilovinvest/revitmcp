@@ -30,8 +30,9 @@ latest Node.js 22 release, checks its SHA-256 against `SHASUMS256.txt`, and
 builds the server with that exact Node so `better-sqlite3`'s native binary
 matches the bundled runtime.
 
-Without a Windows machine, run the `OMPT package` workflow from the Actions tab
-(needs the repo on GitHub); the zip is attached to the run as an artifact.
+Without a Windows machine, use the `OMPT package` workflow: a manual run attaches
+the zip to the run as an artifact; pushing an `ompt-v*` tag also publishes it as
+a GitHub Release (direct download, no nested zip).
 
 ## Deploying
 
@@ -46,13 +47,14 @@ Re-running the installer upgrades in place and keeps `server\revit-data.db`.
   instead of every interface. Upstream exposes port 8080 to the LAN, which,
   combined with `send_code_to_revit`, lets any host on the network run code
   inside Revit.
+- `plugin/Core/Application.cs`: the MCP service starts on Revit's
+  `ApplicationInitialized` event; the **Revit MCP Switch** button still toggles it.
 - `.github/workflows/release.yml` removed (it publishes to the public npm
   package); replaced by `ompt-package.yml`.
 
 ## Known limits
 
 - The add-in is unsigned: Revit asks once per workstation to "Always Load".
-- The service starts only when the user clicks **Revit MCP Switch**.
 - Port 8080 is hard-coded on both sides.
 - `install.ps1` / `uninstall.ps1` have not been run on a real workstation yet
   from this repo; test on one machine before rolling out.
